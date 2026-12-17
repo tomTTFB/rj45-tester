@@ -47,7 +47,7 @@ Full list with part numbers in the [BOM](rj45-tester/rj45-tester.csv)
 ## Current Project Status
 
 - PCB designed, DRC passed and waiting for review
-- Firmware not written yet
+- Firmware written but not tested yet
 
 ## Warning
 
