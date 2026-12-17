@@ -89,3 +89,19 @@
 
 ![osh park final](screenshots/oshpark-final.png)
 ![3d front](screenshots/3d-front-final.png)
+
+## 17 Dec 2026 - 15:59 to 17:56 (1h 57m)
+- installed megaTinyCore in the arduino IDE for the ATtiny412
+- got a first version of the firmware made with help from AI:
+  - LED pin was wrong (pin 3 is PA2 which is SCL, changed to PIN_PA3)
+  - jack B pin 8 is read from the ATtiny PA7 now, not the MCP23017
+  - GPA7 is always an output (high normally, low when testing wire 8) since its output only
+  - changed the LED colours to match the key on the board
+  - swapped Adafruit_NeoPixel for tinyNeoPixel since it works on the ATtiny
+- the Adafruit MCP23017 library was too big and overflowed the flash by 2792 bytes, so replaced it with writeReg and readReg functions that talk to the registers directly
+- it compiles now, 3540 bytes (98%)
+- firmware tests each wire one at a time: green = ok, red = open, yellow = short, blue = swapped
+- not tested on hardware yet since the board isnt here
+- next: test it when the PCB and parts arrive
+
+![firmware compiled](screenshots/firmware-compiled.png)
